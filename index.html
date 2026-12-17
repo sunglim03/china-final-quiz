@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중국문화 기말 문제집</title>
+<meta name="claude:search" content="중국문화 기말고사 대비 문제집 페이지로, O/X·객관식·단답형 문제를 한 문제씩 풀고 바로 채점과 해설을 확인합니다. 출제 예상 문제만 골라 푸는 필터, 단원별 필터, 순서 섞기, 오답노트와 정답표가 있고, 문제마다 풀이와 함께 원본 자료 쪽을 이미지로 띄워 볼 수 있습니다. 붉은 띠와 금색 포인트의 중국풍 디자인의 퀴즈 앱 겸 플래시카드 형태입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0b);--ink:light-dark(#1d1213,#f6eeee);--mute:light-dark(#6d5a5c,#bba9ab);--red:#b0122a;--deep:light-dark(#8c0d21,#5a0814);--gold:#f4b400;--line:light-dark(#eadfe0,#3a2326);--card:light-dark(#fff,#1f1113);--soft:light-dark(#fbf3f3,#2a1518);--ok:light-dark(#1f56d1,#7da2ff);--bad:light-dark(#c4122f,#ff7186)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -60px -120px auto;width:340px;height:340px;border:28px solid rgba(255,255,255,.07);border-radius:50%}
+.cheer-row{display:flex;justify-content:flex-end;margin:-8px 0 14px;position:relative;z-index:1}
+.cheer{display:inline-block;padding:8px 16px;border-radius:99px;background:var(--gold);color:#3b2a00;font-weight:900;font-size:clamp(15px,2.2vw,18px);transform:rotate(2deg);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.top{display:flex;gap:24px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.hero h1{font-size:clamp(34px,6vw,54px)}
+.hero p{margin:10px 0 0;color:#ffe3e6;max-width:560px}
+.seal{flex:none;width:92px;height:92px;border:4px solid var(--gold);border-radius:12px;display:grid;place-items:center;transform:rotate(-6deg);color:var(--gold);font:900 30px/1 "Noto Sans KR",serif;letter-spacing:2px;background:rgba(0,0,0,.12)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;position:relative;z-index:1}
+.stat{background:rgba(0,0,0,.18);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font:400 clamp(28px,5vw,40px)/1.05 "Black Han Sans",sans-serif;color:#fff}
+.stat span{font-size:14px;color:#ffd7dc}
+.stat.g b{color:var(--gold)}
+.bar{height:10px;background:rgba(0,0,0,.25);border-radius:99px;margin-top:16px;overflow:hidden;position:relative;z-index:1}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s}
+</style>
+<header class="band hero">
+<div class="wrap">
+<div class="cheer-row"><span class="cheer">선아 끝까지 화이팅~!</span></div>
+<div class="top">
+<div>
+<h1>중국문화 기말 문제집</h1>
+<p>쓰촨·윈난부터 상하이, 산둥, 허난·샤안시, 타이완, 광둥·홍콩·마카오까지. 노트에서 강조된 ★ 출제 예상 문제부터 풀어 보세요.</p>
+</div>
+<div class="seal" aria-hidden="true">合格</div>
+</div>
+<div class="stats">
+<div class="stat"><b id="sDone">0</b><span id="sDoneL">푼 문제</span></div>
+<div class="stat g"><b id="sRate">–</b><span>정답률</span></div>
+<div class="stat"><b id="sWrong">0</b><span>오답노트</span></div>
+</div>
+<div class="bar"><i id="pBar"></i></div>
+</div>
+</header>
+
+<style>
+.ctrl{background:var(--soft);border-bottom:1px solid var(--line);padding-block:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row+.row{margin-top:10px}
+.tab{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.tab[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:15px;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tog{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tog button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.tog button[aria-pressed=true]{border-color:var(--gold);background:light-dark(#fff6da,#3a2c05)}
+</style>
+<nav class="band ctrl" aria-label="문제 범위">
+<div class="wrap">
+<div class="row" id="types"></div>
+<div class="row"><div class="row" id="chs"></div></div>
+<div class="row"><div class="tog"><button id="star" aria-pressed="true">★ 출제 예상만</button><button id="shuf" aria-pressed="false">순서 섞기</button><button id="wonly" aria-pressed="false">오답만 풀기</button></div></div>
+</div>
+</nav>
+
+<style>
+.stage{padding-top:clamp(22px,4vw,40px)}
+.card{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 40px -24px rgba(120,10,30,.35)}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--red);font-weight:700;margin-right:6px}
+.tag.st{background:var(--gold);color:#3b2a00}
+.q{font-size:clamp(19px,2.6vw,23px);font-weight:700;line-height:1.5;margin:16px 0 22px}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ox button{height:clamp(96px,18vw,130px);border-radius:18px;border:2px solid var(--line);background:var(--soft);font:400 clamp(48px,9vw,68px)/1 "Black Han Sans",sans-serif}
+.ox button:hover{border-color:var(--red)}
+.mc{display:grid;gap:10px}
+.mc button{min-height:54px;text-align:left;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);display:flex;gap:12px;align-items:center;font-size:17px}
+.mc button:hover{border-color:var(--red)}
+.mc b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--red);font-size:15px}
+.sa{display:flex;gap:10px;flex-wrap:wrap}
+.sa input{flex:1 1 220px;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:0 16px;font:500 18px "Noto Sans KR",sans-serif}
+.go{min-height:54px;padding:0 24px;border-radius:14px;border:0;background:var(--red);color:#fff;font-weight:700}
+.ok{border-color:var(--ok)!important;background:light-dark(#e9f0ff,#16224a)!important;color:var(--ok)}
+.no{border-color:var(--bad)!important;background:light-dark(#ffeef1,#3d0f18)!important;color:var(--bad)}
+button:disabled{cursor:default}
+.fb{margin-top:20px;border-radius:16px;padding:16px 18px;border-left:6px solid var(--ok);background:light-dark(#f2f6ff,#141d3a)}
+.fb.x{border-color:var(--bad);background:light-dark(#fff3f5,#2c0d13)}
+.fb strong{display:block;font-size:18px;margin-bottom:4px}
+.fb p{margin:4px 0 0}
+.fb .mine{color:var(--mute);font-size:15px}
+.fb .lb,.src b{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;font-size:13px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.src{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pg{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--red);background:var(--red);color:#fff;font-weight:700;font-size:15px}
+.pg.sm{min-height:34px;padding:0 10px;font-size:13px;border-radius:8px;background:transparent;color:var(--red);margin:2px 4px 2px 0}
+#viewer{position:fixed;inset:0;z-index:50;background:rgba(20,6,8,.94);display:flex;flex-direction:column}
+#viewer[hidden]{display:none}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(3vw,12px);background:var(--red);color:#fff}
+.vbar b{display:block;font-size:17px}.vbar span{font-size:14px;color:#ffd7dc}
+.vnav{display:flex;gap:6px}
+.vnav button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.15);color:#fff;font-weight:700}
+.vnav #vclose{background:#fff;color:var(--red)}
+.vimg{flex:1;overflow:auto;padding:12px;display:flex;justify-content:center;align-items:flex-start}
+.vimg img{width:100%;max-width:1100px;height:auto;border-radius:8px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.fbb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fbb button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.nav button{min-height:50px;padding:0 22px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.nav #next{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:22px auto 0;max-width:760px}
+.dots button{width:14px;height:14px;padding:0;border-radius:50%;border:0;background:var(--line)}
+.dots .d1{background:var(--ok)}.dots .d0{background:var(--bad)}.dots .cur{outline:2px solid var(--gold);outline-offset:2px}
+.empty{text-align:center;padding:30px 10px;color:var(--mute)}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin-top:14px}
+</style>
+<main class="band stage">
+<div class="card" id="card"></div>
+<div class="dots" id="dots" aria-label="문제 바로가기"></div>
+<p class="hint">단답형은 띄어쓰기·한자 표기 상관없이 채점돼요. 표현이 달라 오답 처리되면 ‘맞게 처리’를 누르세요.</p>
+</main>
+
+<style>
+.rev{border-top:1px solid var(--line);margin-top:24px}
+.rev h2{font-size:clamp(28px,4vw,36px)}
+.rev .sub{color:var(--mute);margin:8px 0 18px}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.wi{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
+.wi .q2{font-weight:700;margin:6px 0}
+.wi .a2{color:var(--ok);font-weight:700}
+.wi .m2{color:var(--bad);font-size:14px}
+.wi p{margin:4px 0}.wi .s2,.key small{color:var(--mute);font-size:14px}
+.rh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.rh button{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--red);background:transparent;color:var(--red);font-weight:700}
+details{border:1px solid var(--line);border-radius:16px;margin-top:12px;background:var(--card)}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;min-height:44px}
+.key{padding:0 18px 16px}
+.key li{margin:6px 0}
+.key em{font-style:normal;color:var(--red);font-weight:700}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:14px;padding-top:24px}
+.foot button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+</style>
+<section class="band rev" id="review">
+<div class="wrap">
+<div class="rh"><div><h2>오답노트</h2><p class="sub" id="wsub">틀린 문제가 여기에 모여요.</p></div><button id="wgo">오답만 다시 풀기</button></div>
+<div class="wl" id="wl"></div>
+<h2 style="margin-top:36px">단원별 정답 한눈에</h2>
+<p class="sub">시험 직전 빠르게 훑어보기용이에요.</p>
+<div id="keys"></div>
+<div class="foot"><span>자료: 쓰촨성 PPT · 중국문화 기말 범위 단권화 노트</span><button id="reset">기록 초기화</button></div>
+</div>
+</section>
+
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
+<div class="vbar"><div><b id="vt"></b><span id="vs"></span></div><div class="vnav"><button id="vprev">이전 쪽</button><button id="vnext">다음 쪽</button><button id="vclose">닫기</button></div></div>
+<div class="vimg" id="vbox"><img id="vi" alt=""></div>
+</div>
+
+<script>
+{
+const CH={sc:'쓰촨·충칭·윈난',sh:'상하이',sd:'산둥',hn:'허난·샤안시',tw:'타이완',gd:'광둥·홍콩·마카오'};
+const TY={ox:'O/X',mc:'객관식',sa:'단답형'};
+const Q=[
+// ---------- O/X ----------
+['ox','sc','쓰촨성의 성도는 쿤밍이다.',false,'쓰촨성의 성도는 청두(成都). 쿤밍은 윈난성의 성도.'],
+['ox','sc','쓰촨의 별칭은 ‘천부지국(天府之国)’이다.',true,'풍요로운 땅이라는 뜻의 별칭.'],
+['ox','sc','얼굴 가면을 순식간에 바꾸는 볜롄(변검)은 베이징 연극 징쥐의 대표 기예다.',false,'볜롄은 쓰촨 연극 촨쥐(川剧)의 기예. 징쥐는 베이징의 연극.'],
+['ox','sc','청두의 우허우쓰(무후사)는 제갈량을 모신 사당이다.',true,'제갈량의 인품, 인간미, 충신의 면모를 기리는 곳.'],
+['ox','sc','충칭은 1997년 쓰촨성에서 분리되어 직할시가 되었다.',true,'약칭은 위(渝).'],
+['ox','sc','충칭은 베이징, 상하이와 함께 중국의 3대 화로로 꼽힌다.',false,'3대 화로는 충칭·우한·난징.'],
+['ox','sc','리장은 나시족의 심장부이자 동파문화의 발원지다.',true,'‘윈난의 베니스’로 불림.'],
+['ox','sc','쿤밍의 스린은 2007년 유네스코 세계문화유산으로 지정되었다.',false,'스린은 세계‘자연’유산으로 지정됨.'],
+['ox','sc','푸얼차라는 이름은 여러 지방의 차가 푸얼현 차시장에서 출하된 데서 유래했다.',true,'서남부 소수민족이 마시던 발효 흑차.'],
+['ox','sh','상하이는 ‘동방의 파리’라고 불린다.',true,'옛것과 새것, 동서양 문화를 모두 품은 도시.'],
+['ox','sh','황푸장강의 동쪽에 고풍스러운 서양식 건물이 늘어선 와이탄이 있다.',false,'와이탄은 서쪽, 동쪽(푸둥)은 현대식 고층 건물.'],
+['ox','sh','상하이의 약칭은 ‘후’이다.',true,'황푸장강 하류 바다 인근을 ‘후두’라 칭한 데서 유래.'],
+['ox','sh','상하이에 처음 들어선 조계는 1846년의 프랑스 조계다.',false,'1846년 영국 조계가 최초.'],
+['ox','sh','베이징의 골목을 후퉁, 상하이의 골목을 룽탕이라고 한다.',true,'룽탕은 라오상하이(상하이 토박이)의 생활 터전.'],
+['ox','sh','대한민국 임시정부는 영국 조계지의 스쿠먼 건물에 자리했다.',false,'일제 감시를 피해 프랑스 조계지로 들어감(자유·혁명의 나라라 가장 안전).'],
+['ox','sd','산둥성의 약칭은 ‘루’, 성도는 지난이다.',true,'중국에서 두 번째로 인구가 많은 성(1억 명 이상).'],
+['ox','sd','‘산둥’은 타이산의 동쪽이라는 뜻이다.',false,'타이항산의 동쪽이라는 뜻.'],
+['ox','sd','타이산은 1987년 유네스코 세계문화유산 및 자연유산에 등재되었다.',true,'오악의 지존, 천하제일산.'],
+['ox','sd','공자의 고향은 쩌우청, 맹자의 고향은 취푸이다.',false,'반대. 공자 = 취푸, 맹자 = 쩌우청.'],
+['ox','sd','칭다오 맥주는 도교의 성지 라오산의 광천수를 사용한다.',true,'중국 4대 맥주 중 하나.'],
+['ox','hn','허난성의 성도는 정저우이다.',true,'허난의 약칭은 위(豫).'],
+['ox','hn','한자의 기원인 갑골문은 뤄양의 은허에서 발굴되었다.',false,'은허는 안양에 있음.'],
+['ox','hn','시안사변에서 군벌 장쉐량은 장제스를 감금했다.',true,'공산당 토벌보다 만주의 일본군 토벌이 우선이라는 입장.'],
+['ox','hn','화산은 오악 중 동악이다.',false,'화산은 서악(웨이난). 동악은 타이산.'],
+['ox','tw','타이완의 별칭 ‘포모사’는 포르투갈 선원들이 부른 ‘아름다운 섬’이라는 뜻이다.',true,'보물의 섬 포모사.'],
+['ox','tw','번성런(본성인)은 1949년 전후 국민당과 함께 대륙에서 건너온 사람들이다.',false,'그건 와이성런(외성인). 본성인은 그 전부터 살던 주민, 약 80%.'],
+['ox','gd','1979년 경제특구로 지정된 선전은 원래 인구 31만 명의 작은 어촌이었다.',true,'지금은 인구 1300만 명의 첨단산업 도시.'],
+['ox','gd','홍콩은 1999년 12월 20일 중국에 주권이 반환되었다.',false,'홍콩은 1997년 7월 1일. 1999년 12월 20일은 마카오.'],
+['ox','gd','마카오는 2007년 도박 매출에서 라스베이거스를 추월했다.',true,'방문객 90%가 카지노·경마 등 도박 목적.'],
+['ox','gd','광둥 사람들은 전통적으로 과거 시험과 관직 진출에 큰 관심을 두었다.',false,'중화문화에서 멀어 과거·관직엔 관심이 적고 실리를 중시.'],
+// ---------- 객관식 ----------
+['mc','sc','이백이 “푸른 하늘 오르기보다 어렵구나”라고 읊은 길은?',['촉 땅으로 가는 길','차마고도','실크로드','대장정의 길'],0,'蜀道之难,难于上青天.'],
+['mc','sc','‘지구에서 가장 아름다운 물빛’으로 불리는 쓰촨의 명소는?',['주자이거우','스린','바오투취안','와이탄'],0,'“주자이거우의 물을 보고 나면 다른 물을 보지 않는다.”'],
+['mc','sc','쓰촨 요리(촨차이)가 아닌 것은?',['마포더우푸','위샹러우쓰','다자셰','마라탕'],2,'다자셰(민물 털게)는 상하이 요리 후차이.'],
+['mc','sc','충칭의 별칭으로 알맞은 것은?',['훠궈의 도시','봄의 도시','동방의 파리','취안청'],0,'火锅之都. 봄의 도시는 쿤밍, 취안청은 지난.'],
+['mc','sc','윈난성의 약칭으로 알맞은 짝은?',['윈(云)·뎬(滇)','위(渝)·루(鲁)','웨(粤)·후(沪)','위(豫)·촨(川)'],0,'윈난 = 윈 또는 뎬.'],
+['mc','sc','차마고도에서 티베트 지역이 내놓은 물품이 아닌 것은?',['말','모피','약재','소금'],3,'윈난 쪽: 푸얼차·소금·일용품 / 티베트 쪽: 말·모피·약재.'],
+['mc','sc','차마고도의 역참 기지로 소개된 곳이 아닌 것은?',['다리','리장','샹그릴라','충칭'],3,'역참 기지는 다리, 리장, 샹그릴라.'],
+['mc','sc','‘중국의 프로방스’로 불리며 윈난·티베트·미얀마를 잇는 교통의 요지는?',['다리','리장','쿤밍','청두'],0,'유서 깊은 오랜 교역 도시.'],
+['mc','sh','난징조약으로 개항한 5개 항구가 아닌 것은?',['광저우','샤먼','톈진','닝보'],2,'5개 항구: 광저우·샤먼·푸저우·닝보·상하이.'],
+['mc','sh','1839년 광둥 특사로 파견되어 영국 상인의 아편을 몰수해 태운 인물은?',['린쩌쉬','장제스','쑨원','장쉐량'],0,'도광제가 파견. 2만 1306상자, 약 1425톤 소각 → 1차 아편전쟁.'],
+['mc','sh','18세기 영국이 청나라에서 주로 수입한 품목은?',['차·비단·도자기','아편·은·면화','말·모피·약재','소금·차·일용품'],0,'은 지불로 무역 적자 → 인도산 아편 밀수출.'],
+['mc','sh','신톈디에 임시정부 청사와 중국 공산당 제1차 대회 장소가 함께 있는 이유는?',['프랑스 조계지였기 때문','영국 조계지였기 때문','경제특구였기 때문','일본 점령지였기 때문'],0,'조계가 정치적 우산 역할을 함.'],
+['mc','sh','스쿠먼 건축 양식의 특징은?',['돌로 문틀을 세우고 나무로 문을 만듦','대나무로 집 전체를 엮음','붉은 벽돌의 초고층 건물','황토를 파낸 동굴 주거'],0,'1870년대부터, 1910년대 서양 양식 영향으로 화려한 무늬 추가.'],
+['mc','sh','푸둥의 랜드마크로 상하이 경제발전을 상징하는 것은?',['동팡밍주','우허우쓰','룽먼스쿠','바오투취안'],0,'서울의 남산타워 같은 존재.'],
+['mc','sd','타이산에 대한 설명으로 틀린 것은?',['오악의 지존','제왕이 봉선을 거행한 산','맹자의 고향','1987년 유네스코 등재'],2,'맹자의 고향은 쩌우청.'],
+['mc','sd','자료에서 타이산 봉선을 거행한 제왕의 예가 아닌 것은?',['진시황','한무제','청 건륭제','청 도광제'],3,'자료의 예: 진시황, 한무제, 청 건륭. 도광제는 린쩌쉬를 파견한 황제.'],
+['mc','sd','공자의 이름 ‘구’와 자 ‘중니’가 유래한 곳은?',['니구산','첸포산','라오산','화산'],0,'니구산에서 기도해 태어났다 하여 붙은 이름.'],
+['mc','sd','칭다오에 대한 설명으로 틀린 것은?',['동방의 스위스','독일 식민지배를 겪음','한국인이 가장 많이 사는 도시','프랑스 식민지배를 겪음'],3,'칭다오는 독일 식민지배.'],
+['mc','sd','옌타이라는 지명의 유래는?',['왜구 침입을 알리던 봉수대(연대)','사시사철 푸른 섬','황허의 남쪽','72개의 샘물'],0,'명나라 때 봉수대에서 유래. 와인의 도시.'],
+['mc','hn','중국 3대 석굴인 룽먼스쿠가 있는 도시는?',['뤄양','안양','시안','옌안'],0,'북위 때 시작, 400여 년간 조성, 2000년 유네스코.'],
+['mc','hn','대장정의 종착지이자 중국 공산당 혁명의 근거지는?',['옌안','루이진','시안','정저우'],0,'1935년 10월 도착, 8만 명 중 7000명만 도착.'],
+['mc','hn','장안을 수도로 정하고 미양궁을 세운 인물은?',['유방','한무제','진시황','장건'],0,'기원전 202년. 장안 = 오래도록 평안함.'],
+['mc','tw','본성인과 외성인 분열을 낳은 2.28 사건이 일어난 해는?',['1947년','1895년','1949년','2000년'],0,'밀수 담배 단속 중 총격 → 계엄령·대규모 진압.'],
+['mc','tw','2000년 선거에서 당선되어 국민당 집권을 끝낸 민진당 총통은?',['천수이볜','장제스','정성공','쑨원'],0,'대만 남부 출신 본성인.'],
+['mc','gd','1992년 덩샤오핑이 선전·주하이 등을 시찰하며 발표한 것은?',['남순강화','일국양제','난징조약','신해혁명'],0,'톈안먼 사건 후 위기의 개혁개방을 다시 밀어붙임.'],
+['mc','gd','홍콩 영화산업을 이끈 양대 회사는?',['쇼 브라더스 · 골든 하베스트','쇼 브라더스 · TSMC','골든 하베스트 · 엔비디아','TSMC · AMD'],0,'1970년대 이래 주요 영화 생산지로 명성.'],
+['mc','gd','‘홍콩’이라는 지명의 유래는?',['향나무를 실어 나르는 항구','아름다운 섬','푸른 섬','세 들어 사는 땅'],0,'아름다운 섬 = 포모사, 푸른 섬 = 칭다오, 세 들어 사는 땅 = 조계.'],
+// ---------- 단답형 ----------
+['sa','sc','쓰촨성의 성도는?','청두',['成都'],'별칭은 천부지국.'],
+['sa','sc','쓰촨 연극 촨쥐에서 얼굴 가면을 순식간에 바꾸는 기예를 중국어 발음으로?','볜롄',['변검','变脸','벤롄'],'变脸 biànliǎn.'],
+['sa','sc','충칭의 약칭(한 글자)은?','위',['渝'],'허난의 약칭 위(豫)와 헷갈리지 않기!'],
+['sa','sc','차마고도에서 물물교역을 하던 상인 집단은?','마방',['马帮','馬幇'],'당송시대 차와 말의 교역.'],
+['sa','sc','티베트어로 ‘내 마음속의 해와 달’이라는 뜻의 지명은?','샹그릴라',['샹거리라','香格里拉'],'1997년 중국 정부가 더친·중톈 지역을 샹그릴라로 부름.'],
+['sa','sc','윈난성의 성도이자 ‘봄의 도시’는?','쿤밍',['昆明'],'중국과 아세안 사이의 허브.'],
+['sa','sc','‘윈난의 베니스’로 불리는 도시는?','리장',['丽江'],'나시족, 동파문화.'],
+['sa','sh','외국인이 치외법권을 누리며 거주한 ‘세 들어 사는 땅’은?','조계',['租界'],'상하이 역사 = 조계의 역사.'],
+['sa','sh','1842년 아편전쟁에서 진 청나라가 영국과 맺은 조약은?','난징조약',['남경조약'],'홍콩 할양, 5개 항구 개항, 배상금.'],
+['sa','sh','상하이 요리를 부르는 말은?','후차이',['沪菜'],'달고 기름진 맛, 다자셰가 유명.'],
+['sa','sh','상하이 토박이를 부르는 말은?','라오상하이',['老上海'],'룽탕은 이들의 생활 터전.'],
+['sa','sh','2차 아편전쟁 때 영국·프랑스 연합군이 파괴한 베이징의 정원은?','위안밍위안',['원명원','圆明园'],'1860년 애로호 사건을 빌미로 한 전쟁.'],
+['sa','sd','72개 샘물이 있어 붙은 지난의 별칭은?','취안청',['천성','泉城'],'‘천하제일천’ 바오투취안이 대표.'],
+['sa','sd','지난의 72개 샘 중 ‘천하제일천’으로 불리는 샘은?','바오투취안',['표돌천','趵突泉'],'지난 = 물의 도시.'],
+['sa','sd','천하가 태평해졌음을 하늘과 땅에 고하는 제왕의 의식은?','봉선',['封禅'],'타이산에서 거행.'],
+['sa','sd','호방하고 신의와 의리가 있는 산둥 사람의 기질을 이르는 말은?','산둥하오한',['산동호한','山东好汉'],'산의 대장부.'],
+['sa','sd','한국에서 장위 포도주보다 유명하다는 옌타이의 대표 술은?','옌타이구냥',['烟台古酿'],'옌타이 = 와인의 도시.'],
+['sa','hn','안양 은허에서 출토된 한자의 기원은?','갑골문',['갑골문자','甲骨文'],'기원전 1300년경, 길흉을 점친 기록.'],
+['sa','hn','9개 주요 왕조의 도읍이라 ‘9조고도’로 불리는 도시는?','뤄양',['낙양','洛阳'],'장안과 쌍벽을 이루는 천년고도.'],
+['sa','hn','한무제의 명을 받아 13년간 서역을 개척한 인물은?','장건',['張騫','张骞'],'실크로드의 출발점 = 시안(장안).'],
+['sa','hn','측천무후의 용모를 조각했다는 설이 있는 중국 3대 석굴은?','룽먼스쿠',['룽먼석굴','용문석굴','용먼석굴','龙门石窟'],'뤄양에 위치.'],
+['sa','tw','서양 세력을 몰아낸 뒤 한족이 타이완에 정착하는 계기를 만든 인물은?','정성공',['鄭成功','郑成功'],'그 전엔 말레이·폴리네시아계 원주민 거주.'],
+['sa','tw','1949년 전후 국민당과 함께 대륙에서 건너온 사람들을 중국어 발음으로?','와이성런',['외성인','外省人'],'반대는 번성런(본성인).'],
+['sa','gd','1911년 신해혁명으로 청을 무너뜨리고 중화민국을 세운 인물은?','쑨원',['손문','孫文','孙文'],'광둥 출신, 근대 중국 혁명의 발원지.'],
+['sa','gd','한 나라 안에서 두 가지 제도를 시행하는 원칙은?','일국양제',['一国两制','일국 양제'],'홍콩·마카오에 적용.'],
+['sa','gd','2014년 9월 28일 홍콩에서 시작되어 79일간 이어진 민주화 시위는?','우산혁명',['우산 혁명','우산운동'],'완전 직선제 요구.'],
+['sa','gd','광둥성의 약칭은?','웨',['粤'],'중원의 간섭을 덜 받아 개방적.'],
+// ---------- 출제 예상 추가 문제 (노트 강조 표시 기준) ----------
+['ox','sh','난징조약으로 홍콩이 영국에 할양되었다.',true,'그 밖에 5개 항구 개항, 막대한 전쟁배상금.'],
+['ox','sh','스쿠먼 건물은 처음부터 한 건물에 여러 세대가 사는 구조로 지어졌다.',false,'원래 한 건물당 한 세대 → 상하이 인구가 폭증하며 여러 세대가 살게 됨.'],
+['ox','sd','당나라 때 산둥에는 신라방이 설치되었다.',true,'한반도와 가장 가까운 곳이라 교류가 활발.'],
+['ox','hn','대장정을 거치며 마오쩌둥이 중국 공산당의 실질적 지도자로 떠올랐다.',true,'1935년 10월 옌안 도착 후.'],
+['ox','tw','2.28 사건으로 본성인과 외성인 사이의 분열이 깊어졌다.',true,'국민당의 계엄령·진압으로 1만 8천~2만 8천 명 사망.'],
+['ox','tw','타이완은 1895년 청일전쟁 이후 일본의 첫 식민지가 되었다.',true,'1945년까지 일본 해군의 지배.'],
+['ox','gd','광둥 사람들은 해외로 이주해 화교경제권을 이루었다.',true,'뛰어난 현지 적응력, 실리를 중시하는 상인 감각, 도전정신.'],
+['ox','gd','개혁개방 초기 덩샤오핑은 “부자가 되는 것은 영광이다”라고 말했다.',true,'광둥성은 이후 ‘중국 제조업의 심장부’, ‘세계의 공장’으로 부상.'],
+['mc','sh','제1차 아편전쟁의 기간은?',['1840~1842년','1860~1862년','1894~1895년','1911~1912년'],0,'2차 아편전쟁은 1860년 애로호 사건을 빌미로 영국이 일으킴.'],
+['mc','sh','대한민국 임시정부가 프랑스 조계지를 택한 이유로 알맞은 것은?',['자유·혁명의 나라라 일제 감시를 피하기에 가장 안전해서','영국이 독립운동을 지원해서','경제특구라 활동 자금을 구하기 쉬워서','중국 공산당 본부가 보호해 줘서'],0,'서술형 대비 모범답안: 프랑스는 자유와 혁명의 나라였기 때문에, 일제의 감시를 피해 활동하기에 가장 안전했다.'],
+['mc','sh','중국 공산당 제1차 전국대표대회가 열린 시기는?',['1921년 7월','1911년 10월','1949년 10월','1934년 10월'],0,'마오쩌둥도 참석. 장소는 프랑스 조계였던 신톈디.'],
+['mc','sd','산둥성의 역사와 관계 없는 것은?',['공자의 고국 노나라','당나라 때 신라방 설치','소설 『수호전』의 주요 배경','대장정의 종착지'],3,'대장정의 종착지는 샤안시의 옌안.'],
+['mc','hn','대장정에 대한 설명으로 틀린 것은?',['1934년 10월에 시작','1만 km가 넘는 산길','8만여 명 중 약 7000명만 옌안 도착','장제스가 직접 이끈 행군'],3,'국민당(장제스)의 공격을 피해 공산당 홍군이 떠난 행군.'],
+['mc','tw','타이완의 본성인과 외성인에 대한 설명으로 옳은 것은?',['본성인이 인구의 약 80%','외성인이 인구의 약 80%','본성인은 1949년 이후 이주','외성인은 주로 남부 농촌에 거주'],0,'외성인은 북부 상공업 도시, 본성인은 남부 농촌에 많음.'],
+['mc','gd','마카오에 흩어져 있는 유네스코 문화유산의 수는?',['30개','3개','13개','100개'],0,'약 450년 포르투갈 지배가 남긴 남유럽풍 건축물.'],
+['mc','gd','홍콩 반환 협상에서 영국이 보장받은 기존 제도의 유지 기간은?',['50년','99년','30년','100년'],0,'99년은 신제 지구의 조차 기간.'],
+['sa','sh','2차 아편전쟁의 빌미가 된 사건은?','애로호 사건',['애로호','애로우호','애로우호사건'],'영·프 연합군이 베이징까지 진격해 위안밍위안 파괴.'],
+['sa','sh','영국이 청나라에 밀수출할 아편을 대량 생산한 식민지는?','인도',['印度'],'차·비단·도자기 수입으로 생긴 무역 적자를 메우려는 목적.'],
+['sa','sd','공자의 고국으로, 주공이 세운 나라는?','노나라',['노','魯','鲁'],'수도는 취푸(곡부).'],
+['sa','sc','당송시대 티베트인과 차와 말을 교역하던 옛길은?','차마고도',['茶马古道'],'윈난 푸얼차·소금·일용품 ↔ 티베트 말·모피·약재.'],
+['sa','hn','대장정 전 공산당이 루이진을 중심으로 세웠다가 포기한 근거지는?','장시 소비에트',['장시','강서소비에트','장시소비에트'],'국민당 토벌로 포기하고 대장정 시작.'],
+['sa','tw','1947년 타이베이에서 밀수 담배 단속 중 총격으로 시작된 사건은?','2.28 사건',['228','이이팔사건'],'이 사건으로 본성인과 외성인이 분열.'],
+['sa','gd','1992년 덩샤오핑이 남부를 돌며 개혁개방을 재천명한 담화는?','남순강화',['南巡讲话'],'선전의 성공을 경제특구 정책이 옳았다는 근거로 제시.'],
+['sa','gd','2019년 홍콩에서 반대 시위가 일어난 ‘범죄인 인도법’의 다른 이름은?','송환법',['범죄인인도법'],'법안 철회 요구를 넘어 민주화운동으로 확대.']
+].map((r,i)=>r[0]==='ox'?{id:i,t:'ox',c:r[1],q:r[2],a:r[3],e:r[4]}:r[0]==='mc'?{id:i,t:'mc',c:r[1],q:r[2],o:r[3],a:r[4],e:r[5]}:{id:i,t:'sa',c:r[1],q:r[2],a:r[3],alt:r[4],e:r[5]});
+
+// 출처: P = 쓰촨성 PPT, N = 기말 범위 단권화 노트. 형식 '파일쪽:소제목', 여러 곳은 |로 구분
+const SRC=[
+/*0*/'P1:(1) 파촉의 땅|P7:3. 윈난성','P1:(1) 파촉의 땅','P3:(2) 촨쥐와 볜롄','P4:(3) 제갈량의 인기','P6:2. 훠궈의 도시 충칭',
+/*5*/'P6:2. 훠궈의 도시 충칭','P10:(3) 윈난의 베니스 리장','P9:(2) 봄의 도시 쿤밍','P12:(4) 여유의 미학 푸얼차','N1:2장 상하이',
+/*10*/'N1:2장 상하이','N1:2장 상하이 · 약칭','N1:상하이 역사 = 조계의 역사','N2:룽탕','N2:대한민국 임시정부',
+/*15*/'N3:5장 산둥','N3:5장 산둥 · 지명의 유래','N4:5장-02 오악의 지존 타이산','N4:5장-03 취푸와 쩌우청','N5:(2) 칭다오 맥주',
+/*20*/'N5:6장-01 허난성','N5:6장-01 허난성|N6:(3) 갑골문이 출토된 안양','N6:시안사변','N7:(4) 화산','N7:(1) 보물의 섬 포모사',
+/*25*/'N7:(2) 포모사의 수난과 발전','N9:<3> 개혁개방의 성공 모델','N11:(2) 홍콩특별행정구|N12:11장-03 마카오','N12:11장-03 마카오','N9:(2) 상인의 터전',
+/*30*/'P1:(1) 파촉의 땅','P2:주자이거우','P5:(5) 매운맛의 대명사 촨차이|N3:상하이 요리 후차이','P6:2. 훠궈의 도시 충칭','P7:3. 윈난성',
+/*35*/'P11:차마고도','P11:차마고도 · 역참 기지','P8:(1) 샹그릴라와 다리','N1:아편전쟁의 결과|N2:5개 항구','N1:아편전쟁',
+/*40*/'N1:아편전쟁','N3:중국 공산당 제1차 전국대표대회','N2:스쿠먼','N3:푸둥의 랜드마크 동팡밍주','N4:5장-02 타이산|N4:5장-03 쩌우청',
+/*45*/'N4:5장-02 타이산 · 봉선|N1:아편전쟁 · 도광제','N4:(3) 공자와 취푸','N5:(1) 푸른 섬 칭다오','N5:(1) 와인의 도시 옌타이','N6:룽먼스쿠',
+/*50*/'N6:(2) 다창정의 종착지 옌안','N6:장안','N8:2.28 사건','N8:(2) 포모사의 수난과 발전','N9:<3> 개혁개방의 성공 모델',
+/*55*/'N10:(1) 동양의 진주, 홍콩의 탄생','N10:(1) 동양의 진주, 홍콩의 탄생','P1:(1) 파촉의 땅','P3:(2) 촨쥐와 볜롄','P6:2. 훠궈의 도시 충칭|N5:허난성 · 약칭',
+/*60*/'P11:차마고도 · 마방','P8:(1) 샹그릴라와 다리','P7:3. 윈난성|P9:(2) 봄의 도시 쿤밍','P10:(3) 윈난의 베니스 리장','N2:조계의 역사',
+/*65*/'N1:아편전쟁의 결과','N3:상하이 요리 후차이','N2:룽탕','N1:아편전쟁 · 2차','N4:(1) 지난의 물',
+/*70*/'N4:(1) 지난의 물','N4:5장-02 타이산 · 봉선','N3:5장 산둥','N5:(1) 와인의 도시 옌타이','N5:허난성|N6:(3) 갑골문이 출토된 안양',
+/*75*/'N6:(1) 천년고도 뤄양','N6:실크로드','N6:룽먼스쿠','N7:10장-03 중화민국 타이완','N7:(2) 포모사의 수난과 발전',
+/*80*/'N9:<2> 혁명의 불꽃 광둥 사람들','N11:일국양제','N11:우산혁명','N8:11장-01 광둥성','N1:아편전쟁의 결과',
+/*85*/'N2:스쿠먼','N3:산둥성의 역사','N7:(2) 다창정의 종착지 옌안','N8:2.28 사건','N7:10장-03 중화민국 타이완',
+/*90*/'N9:<2> 혁명의 불꽃 광둥 사람들','N9:(2) 상인의 터전','N1:아편전쟁','N2:대한민국 임시정부 · (서술)','N3:중국 공산당 제1차 전국대표대회',
+/*95*/'N3:산둥성의 역사|N6:(2) 옌안','N6:(2) 다창정의 종착지 옌안|N7:대장정','N7:(2) 포모사의 수난과 발전|N8:본성인·외성인','N12:11장-03 마카오','N10:(1) 홍콩의 탄생',
+/*100*/'N1:아편전쟁 · 2차','N1:아편전쟁','N3:산둥성의 역사|N4:곡부','P11:차마고도','N7:대장정',
+/*105*/'N8:2.28 사건','N9:<3> 개혁개방의 성공 모델','N11:범죄인 인도법 반대 시위'];
+const FILE={P:'쓰촨성 PPT',N:'단권화 노트'};
+const srcText=q=>(SRC[q.id]||'').split('|').filter(Boolean).map(s=>{const m=s.match(/^([PN])(\d+):(.*)$/);return m?`${FILE[m[1]]} ${m[2]}쪽 · ${m[3]}`:s}).join(' / ');
+const srcList=q=>(SRC[q.id]||'').split('|').filter(Boolean).map(s=>{const m=s.match(/^([PN])(\d+):(.*)$/);return {f:m[1],p:+m[2],sec:m[3]}});
+const pgBtns=(q,cls)=>srcList(q).map(r=>`<button class="${cls}" data-pg="${r.f}${r.p}" data-sec="${r.sec}">${r.f==='P'?'PPT':'노트'} ${r.p}쪽 보기</button>`).join('');
+const srcHTML=q=>`<div class="src"><b>자료 보기</b>${pgBtns(q,'pg')}</div>`;
+const STAR=new Set([2,5,10,12,14,18,21,22,25,27,32,35,38,39,40,41,42,44,47,50,52,54,58,59,64,65,71,73,74,79,81,82]);
+Q.forEach(q=>q.s=STAR.has(q.id)||q.id>=84);
+const $=i=>document.getElementById(i);
+const KEY='cnculture-final-v1';
+const def=()=>({m:'all',c:'all',i:0,sh:false,w:false,st:true,v:2,seed:1,ans:{},list:null});
+let S;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const loadLS=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const ansText=q=>q.t==='ox'?(q.a?'O':'X'):q.t==='mc'?q.o[q.a]:q.a;
+const norm=s=>String(s).toLowerCase().replace(/\(.*?\)|[\s·.,'"‘’“”\-]/g,'');
+const h=(s,n)=>{let x=n*9301+s*49297;x=(x^(x>>>13))*1274126177;return (x^(x>>>16))>>>0};
+
+function build(){
+  let l=Q.filter(q=>(!S.st||q.s)&&(S.m==='all'||q.t===S.m)&&(S.c==='all'||q.c===S.c)&&(!S.w||(S.ans[q.id]&&!S.ans[q.id].ok)));
+  if(S.sh)l=l.slice().sort((a,b)=>h(a.id,S.seed)-h(b.id,S.seed));
+  S.list=l.map(q=>q.id);S.i=0;
+}
+const cur=()=>Q[S.list[S.i]];
+
+function filters(){
+  const cnt=t=>Q.filter(q=>(!S.st||q.s)&&(t==='all'||q.t===t)).length;
+  $('types').innerHTML=[['all','전체'],['ox','O/X'],['mc','객관식'],['sa','단답형']].map(([k,v])=>`<button class="tab" data-m="${k}" aria-pressed="${S.m===k}">${v} ${cnt(k)}</button>`).join('');
+  $('chs').innerHTML=[['all','모든 단원'],...Object.entries(CH)].map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${S.c===k}">${v}</button>`).join('');
+  $('star').setAttribute('aria-pressed',S.st);$('shuf').setAttribute('aria-pressed',S.sh);$('wonly').setAttribute('aria-pressed',S.w);
+}
+
+function stats(){
+  const v=Object.values(S.ans),ok=v.filter(a=>a.ok).length;
+  $('sDone').textContent=v.length;$('sDoneL').textContent=`푼 문제 / ${Q.length}`;
+  $('sRate').textContent=v.length?Math.round(ok/v.length*100)+'%':'–';
+  $('sWrong').textContent=v.length-ok;
+  $('pBar').style.width=(v.length/Q.length*100)+'%';
+}
+
+function card(){
+  const el=$('card');
+  if(!S.list.length){el.innerHTML=`<div class="empty"><h2 style="font-size:28px;color:var(--ink)">${S.w?'오답이 없어요!':'문제가 없어요'}</h2><p>${S.w?'틀린 문제가 없거나 이 범위엔 오답이 없어요. 다른 범위를 골라 보세요.':'다른 유형이나 단원을 골라 보세요.'}</p></div>`;$('dots').innerHTML='';return}
+  const q=cur(),a=S.ans[q.id],done=!!a;
+  let body='';
+  if(q.t==='ox'){
+    body=`<div class="ox">${[true,false].map(v=>{let c='';if(done){if(v===q.a)c='ok';else if(a.g===(v?'O':'X'))c='no'}return `<button data-ox="${v}" class="${c}" ${done?'disabled':''} aria-label="${v?'맞다 O':'틀리다 X'}">${v?'O':'X'}</button>`}).join('')}</div>`;
+  }else if(q.t==='mc'){
+    body=`<div class="mc">${q.o.map((o,k)=>{let c='';if(done){if(k===q.a)c='ok';else if(a.g===k)c='no'}return `<button data-mc="${k}" class="${c}" ${done?'disabled':''}><b>${'①②③④'[k]}</b><span>${o}</span></button>`}).join('')}</div>`;
+  }else{
+    body=`<form class="sa" id="saf"><input id="sa-in" autocomplete="off" placeholder="정답을 입력하세요" value="${done?String(a.g).replace(/"/g,'&quot;'):''}" ${done?'disabled':''} aria-label="정답 입력"><button class="go" ${done?'disabled':''}>확인</button></form>`;
+  }
+  let fb='';
+  if(done){
+    const mine=q.t==='sa'&&!a.ok?`<p class="mine">내 답: ${a.g?String(a.g).replace(/</g,'&lt;'):'(모름)'}</p>`:'';
+    const fix=q.t==='sa'&&!a.ok?`<button id="fix">맞게 처리</button>`:'';
+    fb=`<div class="fb ${a.ok?'':'x'}"><strong>${a.ok?'정답이에요!':'아쉬워요, 정답은 '+ansText(q)}</strong>${mine}<p><b class="lb">풀이</b>${q.e}</p>${srcHTML(q)}<div class="fbb">${fix}<button id="redo">다시 풀기</button></div></div>`;
+  }else if(q.t==='sa'){
+    fb=`<div class="fbb" style="margin-top:12px"><button id="idk">모르겠어요 · 정답 보기</button></div>`;
+  }
+  el.innerHTML=`<div class="meta"><div><span class="tag">${TY[q.t]}</span><span class="tag">${CH[q.c]}</span>${q.s?'<span class="tag st">★ 출제 예상</span>':''}</div><span>${S.i+1} / ${S.list.length}</span></div><p class="q">${q.q}</p>${body}${fb}<div class="nav"><button id="prev" ${S.i?'':'disabled'}>이전</button><button id="next">${S.i<S.list.length-1?'다음 문제':'처음으로'}</button></div>`;
+  $('dots').innerHTML=S.list.length>120?'':S.list.map((id,k)=>{const r=S.ans[id];return `<button data-k="${k}" class="${r?(r.ok?'d1':'d0'):''} ${k===S.i?'cur':''}" aria-label="${k+1}번 문제"></button>`}).join('');
+}
+
+function review(){
+  const w=Q.filter(q=>S.ans[q.id]&&!S.ans[q.id].ok);
+  $('wsub').textContent=w.length?`지금 ${w.length}문제를 틀렸어요. 정답을 다시 확인해 보세요.`:'틀린 문제가 여기에 모여요. 아직 비어 있어요.';
+  $('wgo').hidden=!w.length;
+  $('wl').innerHTML=w.map(q=>{const g=S.ans[q.id].g,mine=q.t==='ox'?(g):q.t==='mc'?q.o[g]:(g||'(모름)');return `<div class="wi"><span class="tag">${TY[q.t]}</span><span class="tag">${CH[q.c]}</span><p class="q2">${q.q}</p><p class="a2">정답: ${ansText(q)}</p><p class="m2">내 답: ${String(mine).replace(/</g,'&lt;')}</p><p class="s2">${q.e}</p><div class="s2">${pgBtns(q,'pg sm')}</div></div>`}).join('');
+}
+
+function keys(){
+  $('keys').innerHTML=Object.entries(CH).map(([k,v])=>`<details><summary>${v} · ${Q.filter(q=>q.c===k).length}문제</summary><ol class="key">${Q.filter(q=>q.c===k).map(q=>`<li>${q.s?'★ ':''}${q.q} → <em>${ansText(q)}</em> ${pgBtns(q,'pg sm')}</li>`).join('')}</ol></details>`).join('');
+}
+
+function draw(){filters();stats();card();review();save();}
+
+function answer(g,ok){const q=cur();S.ans[q.id]={g,ok};draw();}
+function move(d){if(!S.list.length)return;S.i=(S.i+d+S.list.length)%S.list.length;draw();const f=$('sa-in');if(f&&!f.disabled&&matchMedia('(hover:hover)').matches)f.focus();}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pg){openPg(b.dataset.pg[0],+b.dataset.pg.slice(1),b.dataset.sec);return}
+  if(b.id==='vclose'){closePg();return}
+  if(b.id==='vprev'){openPg(V.f,V.p-1,'');return}
+  if(b.id==='vnext'){openPg(V.f,V.p+1,'');return}
+  if(b.dataset.m){S.m=b.dataset.m;build();draw();}
+  else if(b.dataset.c){S.c=b.dataset.c;build();draw();}
+  else if(b.id==='star'){S.st=!S.st;build();draw();}
+  else if(b.id==='shuf'){S.sh=!S.sh;S.seed=(Date.now()%9973)+1;build();draw();}
+  else if(b.id==='wonly'){S.w=!S.w;build();draw();}
+  else if(b.dataset.ox){const v=b.dataset.ox==='true';answer(v?'O':'X',v===cur().a);}
+  else if(b.dataset.mc){const k=+b.dataset.mc;answer(k,k===cur().a);}
+  else if(b.id==='idk'){answer('',false);}
+  else if(b.id==='fix'){S.ans[cur().id].ok=true;draw();}
+  else if(b.id==='redo'){delete S.ans[cur().id];draw();}
+  else if(b.id==='prev')move(-1);
+  else if(b.id==='next')move(1);
+  else if(b.dataset.k){S.i=+b.dataset.k;draw();}
+  else if(b.id==='wgo'){S.w=true;S.m='all';S.c='all';build();draw();$('card').scrollIntoView({behavior:'smooth',block:'center'});}
+  else if(b.id==='reset'){if(b.dataset.arm){S=def();build();draw();b.textContent='기록 초기화';delete b.dataset.arm;}else{b.dataset.arm=1;b.textContent='한 번 더 누르면 초기화돼요';setTimeout(()=>{if(b.dataset.arm){delete b.dataset.arm;b.textContent='기록 초기화'}},4000);}}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const q=cur();const v=$('sa-in').value.trim();if(!v)return;
+  const ok=[q.a,...q.alt].map(norm).includes(norm(v));answer(v,ok);
+});
+const V={f:'P',p:1,back:null};
+function openPg(f,p,sec){
+  p=Math.max(1,Math.min(12,p));V.f=f;V.p=p;
+  if($('viewer').hidden){V.back=document.activeElement;}
+  $('vi').src=`pages/${f}-${String(p).padStart(2,'0')}.jpg`;
+  $('vi').alt=`${FILE[f]} ${p}쪽`;
+  $('vt').textContent=`${FILE[f]} ${p}쪽`;
+  $('vs').textContent=sec||' ';
+  $('vprev').disabled=p<=1;$('vnext').disabled=p>=12;
+  $('viewer').hidden=false;document.body.style.overflow='hidden';$('vbox').scrollTop=0;$('vclose').focus();
+}
+function closePg(){$('viewer').hidden=true;document.body.style.overflow='';V.back?.focus?.();}
+$('viewer').addEventListener('click',e=>{if(e.target.id==='vbox')closePg();});
+document.addEventListener('keydown',e=>{
+  if(!$('viewer').hidden){if(e.key==='Escape')closePg();else if(e.key==='ArrowRight')openPg(V.f,V.p+1,'');else if(e.key==='ArrowLeft')openPg(V.f,V.p-1,'');return}
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);
+});
+addEventListener('claude:export',e=>e.detail.setRows('#card',Q.map(q=>({유형:TY[q.t],단원:CH[q.c],문제:q.t==='mc'?q.q+' ('+q.o.join(' / ')+')':q.q,정답:ansText(q),해설:q.e,출처:srcText(q),내기록:S.ans[q.id]?(S.ans[q.id].ok?'정답':'오답'):''}))));
+
+function start(d){
+  const raw=(d&&d.ans)?d:(loadLS()||{});
+  S=Object.assign(def(),raw);
+  if(raw.v!==2){S.v=2;S.st=true;build();}
+  if(!Array.isArray(S.list)||S.list.some(id=>!Q[id]))build();
+  if(S.i>=S.list.length)S.i=0;
+  keys();draw();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
